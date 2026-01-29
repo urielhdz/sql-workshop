@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Webshop - PostgreSQL Sample Database</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/night.min.css">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 { text-transform: none; }
+        .reveal ul { text-align: left; }
+        .reveal .small { font-size: 0.7em; }
+        .reveal table { font-size: 0.6em; margin: auto; }
+        .reveal th, .reveal td { padding: 0.3em 0.6em; }
+        .highlight { color: #42affa; }
+        .reveal .columns { display: flex; gap: 1em; }
+        .reveal .column { flex: 1; }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Título -->
+            <section>
+                <h1>Dataset <span class="highlight">Webshop</span></h1>
+                <h3>PostgreSQL Sample Database</h3>
+                <p class="small">Una base de datos de ejemplo para e-commerce</p>
+            </section>
+
+            <!-- Slide 2: Descripción -->
+            <section>
+                <h2>¿Qué es?</h2>
+                <ul>
+                    <li>Base de datos de muestra para <strong>PostgreSQL</strong></li>
+                    <li>Simula una <strong>tienda en línea</strong> completa</li>
+                    <li>Datos realistas pre-poblados</li>
+                    <li>Ideal para aprendizaje y pruebas</li>
+                </ul>
+            </section>
+
+            <!-- Slide 3: Estadísticas -->
+            <section>
+                <h2>Volumen de Datos</h2>
+                <table>
+                    <tr><th>Entidad</th><th>Registros</th></tr>
+                    <tr><td>Clientes</td><td>1,000</td></tr>
+                    <tr><td>Direcciones</td><td>1,000</td></tr>
+                    <tr><td>Pedidos</td><td>2,000</td></tr>
+                    <tr><td>Líneas de pedido</td><td>5,985</td></tr>
+                    <tr><td>Productos</td><td>1,000</td></tr>
+                    <tr><td>Artículos</td><td>17,730</td></tr>
+                    <tr><td>Stock</td><td>17,730</td></tr>
+                    <tr><td>Etiquetas</td><td>1,170</td></tr>
+                    <tr><td>Colores</td><td>143</td></tr>
+                    <tr><td>Tallas</td><td>15</td></tr>
+                </table>
+            </section>
+
+            <!-- Slide 4: Diagrama ER -->
+            <section>
+                <h2>Diagrama Entidad-Relación</h2>
+                <img src="er-diagram.png" alt="Diagrama ER" style="max-height: 500px; background: white; padding: 10px; border-radius: 8px;">
+            </section>
+
+            <!-- Slide 5: Entidades principales -->
+            <section>
+                <h2>Entidades Principales</h2>
+                <div class="columns">
+                    <div class="column">
+                        <h4 class="highlight">Clientes</h4>
+                        <p class="small">customer, address</p>
+                        <h4 class="highlight">Pedidos</h4>
+                        <p class="small">order, order_positions</p>
+                    </div>
+                    <div class="column">
+                        <h4 class="highlight">Catálogo</h4>
+                        <p class="small">products, articles, labels</p>
+                        <h4 class="highlight">Atributos</h4>
+                        <p class="small">colors, sizes, stock</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Tabla Customer -->
+            <section>
+                <h2>customer</h2>
+                <p>Información de clientes</p>
+                <ul class="small">
+                    <li><strong>id</strong> - Identificador único</li>
+                    <li><strong>firstname, lastname</strong> - Nombre completo</li>
+                    <li><strong>gender</strong> - Género</li>
+                    <li><strong>email</strong> - Correo electrónico</li>
+                    <li><strong>dateofbirth</strong> - Fecha de nacimiento</li>
+                    <li><strong>currentaddressid</strong> - FK a address</li>
+                </ul>
+            </section>
+
+            <!-- Slide 7: Tabla Order -->
+            <section>
+                <h2>order</h2>
+                <p>Pedidos de clientes</p>
+                <ul class="small">
+                    <li><strong>customerid</strong> - FK a customer</li>
+                    <li><strong>ordertimestamp</strong> - Fecha y hora</li>
+                    <li><strong>shippingaddressid</strong> - FK a address</li>
+                    <li><strong>total</strong> - Monto total</li>
+                    <li><strong>shippingcost</strong> - Costo de envío</li>
+                </ul>
+            </section>
+
+            <!-- Slide 8: Products y Articles -->
+            <section>
+                <h2>products → articles</h2>
+                <p>Relación producto-artículo</p>
+                <ul class="small">
+                    <li><strong>products</strong>: Producto base (ej: "Camiseta")</li>
+                    <li><strong>articles</strong>: Variantes específicas (color + talla)</li>
+                    <li>Un producto tiene múltiples artículos</li>
+                    <li>Cada artículo tiene precio, EAN, descuento</li>
+                </ul>
+            </section>
+
+            <!-- Slide 9: Relaciones clave -->
+            <section>
+                <h2>Relaciones Clave</h2>
+                <ul class="small">
+                    <li><strong>customer</strong> ↔ <strong>address</strong> (1:N)</li>
+                    <li><strong>customer</strong> → <strong>order</strong> (1:N)</li>
+                    <li><strong>order</strong> → <strong>order_positions</strong> (1:N)</li>
+                    <li><strong>products</strong> → <strong>articles</strong> (1:N)</li>
+                    <li><strong>articles</strong> → <strong>colors, sizes</strong> (N:1)</li>
+                    <li><strong>articles</strong> ↔ <strong>stock</strong> (1:1)</li>
+                    <li><strong>labels</strong> → <strong>products</strong> (1:N)</li>
+                </ul>
+            </section>
+
+            <!-- Slide 10: Casos de uso -->
+            <section>
+                <h2>Casos de Uso</h2>
+                <ul>
+                    <li>Aprender SQL y PostgreSQL</li>
+                    <li>Practicar JOINs complejos</li>
+                    <li>Probar herramientas de BI</li>
+                    <li>Desarrollo de aplicaciones e-commerce</li>
+                    <li>Testing y QA</li>
+                </ul>
+            </section>
+
+            <!-- Slide 11: Instalación -->
+            <section>
+                <h2>Instalación</h2>
+                <pre><code>git clone https://github.com/JannikArndt/PostgreSQLSampleDatabase
+cd PostgreSQLSampleDatabase
+./restore.sh miBaseDeDatos</code></pre>
+                <p class="small">Conexión por defecto: localhost:5432</p>
+            </section>
+
+            <!-- Slide 12: Cierre -->
+            <section>
+                <h2>¡Gracias!</h2>
+                <p class="small">
+                    <a href="https://github.com/JannikArndt/PostgreSQLSampleDatabase" target="_blank">
+                        github.com/JannikArndt/PostgreSQLSampleDatabase
+                    </a>
+                </p>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'slide'
+        });
+    </script>
+</body>
+</html>
